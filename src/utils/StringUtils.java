@@ -1,5 +1,7 @@
 package utils;
 
+import java.math.BigDecimal;
+
 public final class StringUtils {
 
     private StringUtils() {
@@ -16,5 +18,12 @@ public final class StringUtils {
             }
         }
         return true;
+    }
+    public static BigDecimal validateInterestRate(BigDecimal interestRate) {
+        BigDecimal effectiveRate = (interestRate == null) ? BigDecimal.ZERO : interestRate;
+        if (effectiveRate.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Процентна ставка не може бути від'ємною");
+        }
+        return effectiveRate;
     }
 }
