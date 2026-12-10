@@ -1,11 +1,9 @@
 package utils;
 
-import java.math.BigDecimal;
-
 public final class StringUtils {
 
     private StringUtils() {
-        throw new UnsupportedOperationException("Утилітний клас не призначений для створення екземплярів");
+        throw new UnsupportedOperationException("Utility class should not be created");
     }
 
     public static boolean isOnlyDigits(String value) {
@@ -18,12 +16,5 @@ public final class StringUtils {
             }
         }
         return true;
-    }
-    public static BigDecimal validateInterestRate(BigDecimal interestRate) {
-        BigDecimal effectiveRate = (interestRate == null) ? BigDecimal.ZERO : interestRate;
-        if (effectiveRate.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Процентна ставка не може бути від'ємною");
-        }
-        return effectiveRate;
     }
 }

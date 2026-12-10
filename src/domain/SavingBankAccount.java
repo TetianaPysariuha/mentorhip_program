@@ -5,21 +5,21 @@ import java.math.RoundingMode;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
-import static utils.StringUtils.validateInterestRate;
+import static utils.BigDecimalUtils.validateInterestRate;
 
 public class SavingBankAccount extends BankAccount implements InterestBearing{
     private BigDecimal interestRate;
     private BigDecimal accruedInterest;
     private static final int CALCULATION_SCALE = 8;
     private static final int MONEY_SCALE = 2;
-    private static final BigDecimal DAYS_IN_YEAR = BigDecimal.valueOf(365);
+    private static final BigDecimal DAYS_IN_YEAR = BigDecimal.valueOf(360);
     public SavingBankAccount(UUID bankAccountId, String iban, String internalAccountNumber, String currencyCode,
                               BigDecimal accountBalance, OffsetDateTime lastBalanceChange, OffsetDateTime dateCreated,
                               AccountStatus status, Client accountOwner, OffsetDateTime dateClosed, BigDecimal interestRate,
                               BigDecimal accruedInterest) {
         super(bankAccountId, iban, internalAccountNumber, currencyCode, accountBalance, lastBalanceChange, dateCreated,
                 status, accountOwner, dateClosed);
-        this.interestRate = interestRate;
+        this.interestRate = validateInterestRate(interestRate);
         this.accruedInterest = accruedInterest;
 
     }

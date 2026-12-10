@@ -99,4 +99,14 @@ public abstract class BankAccount {
             throw new IllegalArgumentException("Сума операції має бути більшою за нуль.");
         }
     }
+    protected void increaseBalance(BigDecimal amount) {
+        validateAmount(amount);
+        this.accountBalance = this.accountBalance.add(amount);
+        this.lastBalanceChange = OffsetDateTime.now();
+    }
+    protected void decreaseBalance(BigDecimal amount) {
+        validateAmount(amount);
+        this.accountBalance = this.accountBalance.subtract(amount);
+        this.lastBalanceChange = OffsetDateTime.now();
+    }
 }

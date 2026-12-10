@@ -10,17 +10,18 @@
 ### 1.2 `BankAccount` (Base Entity)
 Core attributes shared across accounts:
 
-| Field | Type | Required | Mutability | Rules / Defaults |
-| :--- | :--- | :---: | :---: | :--- |
-| Account ID | `UUID` | Yes | Immutable | Unique system identifier |
-| IBAN | `String` | Yes | Immutable | Alphanumeric account number; validated format/non-blank |
-| Internal Account Number | `String` | Yes | Immutable | Digits-only internal accounting number |
-| Currency Code | `String` | Yes | Immutable | Currency code (e.g., `UAH`, `EUR`, `USD`) |
-| Account Owner ID | `UUID` | Yes | Immutable | Identifier of the owning `Client` |
-| Current Balance | `BigDecimal` | Yes | Mutable (via operations) | Negative balance prohibited by default; changes allowed only when status is `ACTIVE` |
-| Last Balance Change | `OffsetDateTime` | Yes | Mutable | Initialized to creation timestamp; updated on balance changes |
-| Date Opened | `OffsetDateTime` | Yes | Immutable | Set automatically upon account creation |
-| Account Status | `AccountStatus` | Yes | Mutable | `ACTIVE`, `BLOCKED`, `CLOSED`; defaults to `ACTIVE` on creation |
+| Field                   | Type | Required | Mutability | Rules / Defaults                                                                     |
+|:------------------------| :--- |:--------:| :---: |:-------------------------------------------------------------------------------------|
+| Account ID              | `UUID` |   Yes    | Immutable | Unique system identifier                                                             |
+| IBAN                    | `String` |   Yes    | Immutable | Alphanumeric account number; validated format/non-blank                              |
+| Internal Account Number | `String` |   Yes    | Immutable | Digits-only internal accounting number                                               |
+| Currency Code           | `String` |   Yes    | Immutable | Currency code (e.g., `UAH`, `EUR`, `USD`)                                            |
+| Account Owner ID        | `UUID` |   Yes    | Immutable | Identifier of the owning `Client`                                                    |
+| Current Balance         | `BigDecimal` |   Yes    | Mutable (via operations) | Negative balance prohibited by default; changes allowed only when status is `ACTIVE` |
+| Last Balance Change     | `OffsetDateTime` |   Yes    | Mutable | Initialized to creation timestamp; updated on balance changes                        |
+| Date Opened             | `OffsetDateTime` |   Yes    | Immutable | Set automatically upon account creation                                              |
+| Account Status          | `AccountStatus` |   Yes    | Mutable | `ACTIVE`, `BLOCKED`, `CLOSED`; defaults to `ACTIVE` on creation                      |
+| Date Closed             | `OffsetDateTime` |    No     | Mutable | Set automatically upon account creation as NULL                                      |
 
 #### Account Types
 
